@@ -4,15 +4,17 @@
 
 2025년 서울 버스의 23:00~04:59 기록에서 승차가 많고 운행기록이 상대적으로 적은 곳을 찾았습니다. 분석 가능한 정류장 10,547곳 가운데 **353곳을 우선 점검 후보**로 선정했습니다. 강북·관악·마포는 여덟 조건 모두 상위 5위권에 남았습니다.
 
-[개인 발표 7장](docs/personal-presentation.pdf) · [개인 기여 기록](docs/contribution-log.md) · [분석 방법과 코드 대응](docs/methodology.md)
+[개인 발표 7장](docs/personal-presentation.pdf) · [팀 발표 22장](docs/team-presentation.pdf) · [기술 분석보고서 7쪽](docs/analysis-report.pdf) · [개인 기여 기록](docs/contribution-log.md) · [분석 방법과 코드 대응](docs/methodology.md)
 
 ![전체 버스 정류장 후보 353곳의 선정 기준과 교집합](assets/overview.png)
+
+팀 발표는 개인 포트폴리오용으로 다시 구성했습니다. 팀원은 심야 탐색과 N버스 시각화, 코드 통합을 담당했고 저는 후보 선정 방법과 가설 2의 발표 흐름을 설계했습니다. 보고서의 코드 발췌는 재현용 코드와 대조할 수 있습니다.
 
 ## 무엇을 먼저 확인할까
 
 처음에는 연착이 막차 환승 실패로 이어지는지 알고 싶었습니다. 월별 시간대 누계로는 실제 도착과 환승 여부를 볼 수 없어 정류장별 승차와 운행기록을 비교하는 질문으로 바꿨습니다. 승차량은 실제 이용을, 정류장 통과 운행기록은 공급의 대리값을 나타냅니다.
 
-저는 월 누계를 일평균으로 보정하고 승차·저운행·운행당 승차를 함께 보는 점검 기준을 설계했습니다. 팀원은 심야 탐색과 N버스 시각화, 코드 결합 및 실행 점검을 담당했습니다. 팀 발표에서는 전체 버스로 점검 대상을 좁히고 N버스로 시간과 지역별 배분을 설명했습니다.
+저는 월 누계를 일평균으로 보정하고 승차·저운행·운행당 승차를 함께 보는 점검 기준을 설계했습니다. 팀 발표에서는 전체 버스로 점검 대상을 좁히고 N버스로 시간과 지역별 배분을 설명했습니다.
 
 ## 검증 결과
 
@@ -33,6 +35,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 python src/analysis.py data/all_bus_detail.parquet --living data/living_population.csv
 python src/analysis.py data/combined.csv --stops data/stops.csv --living data/living_population.csv
+python docs/build_pdf.py --out results/pdf
 ```
 
 두 분석 명령 중 입력에 맞는 하나를 선택합니다. 기본 출력 폴더는 `results/`이며 `--output-dir`로 변경할 수 있습니다. `candidates.csv`에는 정류장별 지표와 후보 판정, `district_ranks.csv`에는 자치구별 조건 순위가 저장됩니다. 두 파일은 UTF-8 BOM 형식입니다. 조건 열 0.3은 기본, 0.25·0.35·0.2·0.4는 후보 비율 가중치 변경입니다.
@@ -40,6 +43,14 @@ python src/analysis.py data/combined.csv --stops data/stops.csv --living data/li
 같은 월과 월 사이의 정류장 ID·자치구 매핑을 검사합니다. 심야 생활인구의 누락, 결측, 0 이하 값은 오류로 처리합니다. 두 후보 집합이 모두 비면 Jaccard는 계산 불가, 한쪽만 비면 0입니다. 생활인구가 없으면 7개 조건을 계산합니다.
 
 공식 원천데이터에서 팀 결합본을 생성하는 전 과정은 미검증입니다.
+
+[PDF 생성 코드](docs/build_pdf.py)는 검증된 집계로 팀 발표와 보고서를 만들고, 승인된 개인 발표는 해시를 확인해 복사합니다. Noto Sans KR 가변 글꼴 또는 Noto Sans CJK KR Regular/Bold가 필요합니다. 기본 경로 외에는 `PORTFOLIO_FONT_DIR`을 지정합니다.
+
+## 자료 출처
+
+서울 열린데이터광장 [정류장별 시간대 승하차](https://data.seoul.go.kr/dataList/OA-12913/S/1/datasetView.do) · [자치구 생활인구](https://data.seoul.go.kr/dataList/OA-15439/S/1/datasetView.do)
+
+출처: 서울특별시·KT, 서울시 통신데이터.
 
 ## 해석과 다음 단계
 

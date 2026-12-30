@@ -14,7 +14,7 @@
 
 ## 입력 및 출처
 
-- [시간대별 승하차](https://data.seoul.go.kr/dataList/OA-12913/S/1/datasetView.do) 공식 이용허락범위 제한 없음. [운행횟수](https://data.seoul.go.kr/dataList/OA-21220/S/1/datasetView.do) · [노선](https://data.seoul.go.kr/dataList/OA-21230/A/1/datasetView.do) · [정류장](https://data.seoul.go.kr/dataList/OA-21231/A/1/datasetView.do)은 수집 일지에 기록된 출처다. 실제 사용 파일별 조건을 확인해야 한다.
+- [시간대별 승하차](https://data.seoul.go.kr/dataList/OA-12913/S/1/datasetView.do) 공식 이용허락범위 제한 없음. [운행횟수](https://data.seoul.go.kr/dataList/OA-21220/S/1/datasetView.do) · [노선](https://data.seoul.go.kr/dataList/OA-21230/A/1/datasetView.do) · [정류장](https://data.seoul.go.kr/dataList/OA-21231/A/1/datasetView.do)은 수집 일지에 기록된 출처다. 원천 파일의 재배포 조건은 자료별로 확인해야 하며, 이 저장소는 집계 결과와 재현 코드만 제공한다.
 - [자치구 생활인구](https://data.seoul.go.kr/dataList/OA-15439/S/1/datasetView.do) 분석 결과는 출처를 표시한다. 출처: 서울특별시·KT, 서울시 통신데이터.
 - [정류장별 배차 이력](https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=68)은 후속 확인용이다. 본 분석에서는 실제 배차 간격을 계산하지 않았다.
 
@@ -28,6 +28,4 @@
 
 개인 발표의 노선 도식은 설명용입니다. 대표 이미지는 개인 발표 5장을 렌더링한 것입니다. 월별 중복 제거 후 심야 6시간의 승차 양수·운행 0인 기록은 2,869행입니다. 비율 계산에서 제외하고 수요 현황에는 남겼습니다.
 
-## 공개 전 확인
-
-초급 프로젝트의 공식 포트폴리오 활용 조건과 팀 발표·팀 코드 사용 동의, 결합 자료의 이용 범위를 별도로 확인한다. 비공개 검토용으로 선별한 자료다.
+팀 발표의 월별 추이, 시간대별 승차, N버스 지역 및 노선 비중, 정류장 분포, 생활인구 비교와 자치구 순위는 저장된 집계 결과를 바탕으로 새로 그렸다. 기술보고서 5쪽의 순위 계산 발췌는 재현 코드의 select_candidates 함수에서 확인할 수 있다.
