@@ -6,7 +6,7 @@
 
 | 노트북 | 내용 | 정리본 |
 | --- | --- | --- |
-| [01_서울버스_수요공급_최종분석_최종본](01_%EC%84%9C%EC%9A%B8%EB%B2%84%EC%8A%A4_%EC%88%98%EC%9A%94%EA%B3%B5%EA%B8%89_%EC%B5%9C%EC%A2%85%EB%B6%84%EC%84%9D_%EC%B5%9C%EC%A2%85%EB%B3%B8.ipynb) | 전체 시간대의 수요·운행 불균형 분석과 A·B·C 기준 설계 |  |
+| [01_서울버스_수요공급_최종분석_최종본](01_%EC%84%9C%EC%9A%B8%EB%B2%84%EC%8A%A4_%EC%88%98%EC%9A%94%EA%B3%B5%EA%B8%89_%EC%B5%9C%EC%A2%85%EB%B6%84%EC%84%9D_%EC%B5%9C%EC%A2%85%EB%B3%B8.ipynb) | 심야 분석에 앞서 수행한 전체 시간대 분석과 A·B·C 기준 설계 |  |
 | [02_서울버스_심야_수요공급_최종분석](02_%EC%84%9C%EC%9A%B8%EB%B2%84%EC%8A%A4_%EC%8B%AC%EC%95%BC_%EC%88%98%EC%9A%94%EA%B3%B5%EA%B8%89_%EC%B5%9C%EC%A2%85%EB%B6%84%EC%84%9D.ipynb) | 동일 기준의 심야(23:00~04:59) 적용 | [01 후보 선정](../notebooks/01_candidate_selection.ipynb) |
 | [심야 최종 분석](%EC%8B%AC%EC%95%BC%20%EC%B5%9C%EC%A2%85%20%EB%B6%84%EC%84%9D.ipynb) | 발표에 사용한 심야 분석 실행본 | [01 후보 선정](../notebooks/01_candidate_selection.ipynb) |
 
