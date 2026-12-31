@@ -24,5 +24,6 @@ results/
 !/deliverables/team-presentation.pdf
 !/docs/images/code-cell.png
 !/docs/images/overview.png
+!/docs/images/team-conclusion.png
 !/notebooks/01_candidate_selection.ipynb
 !/original/**/*.ipynb
