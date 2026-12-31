@@ -25,4 +25,4 @@ results/
 !/docs/images/code-cell.png
 !/docs/images/overview.png
 !/notebooks/01_candidate_selection.ipynb
-!/original/01_night_bus_analysis.ipynb
+!/original/**/*.ipynb
